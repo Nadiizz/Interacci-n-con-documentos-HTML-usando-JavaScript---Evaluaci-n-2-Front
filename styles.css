@@ -1,0 +1,312 @@
+/* Estilos minimalistas con efecto glass */
+:root {
+    --bg-1: #0f0b12;
+    --bg-2: #1b1a2b;
+    --bg-3: #2b1111;
+    --card: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.18);
+    --text: #eef0f6;
+    --muted: #b5b9c8;
+    --accent: #7c5cff;
+    --accent-2: #ff6b7d;
+    --danger: #ff6b6b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px;
+    background:
+        radial-gradient(900px 600px at 12% 12%, rgba(255, 91, 122, 0.25), transparent 60%),
+        radial-gradient(900px 600px at 88% 20%, rgba(124, 92, 255, 0.35), transparent 60%),
+        radial-gradient(900px 600px at 50% 100%, rgba(55, 140, 255, 0.18), transparent 60%),
+        linear-gradient(135deg, var(--bg-3), var(--bg-1), var(--bg-2));
+}
+
+.container {
+    width: min(680px, 92vw);
+    padding: 32px 34px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+}
+
+h1 {
+    text-align: center;
+    font-weight: 600;
+    font-size: 26px;
+    letter-spacing: 0.4px;
+    margin-bottom: 26px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.form-row.full {
+    grid-template-columns: 1fr;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.required::after {
+    content: " *";
+    color: var(--accent-2);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="file"],
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input[type="file"] {
+    padding: 10px;
+}
+
+.file-upload {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.file-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.file-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 18px 16px;
+    border-radius: 14px;
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.file-upload:focus-within .file-drop,
+.file-drop:hover {
+    border-color: rgba(124, 92, 255, 0.8);
+    box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.file-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(124, 92, 255, 0.18);
+    border: 1px solid rgba(124, 92, 255, 0.4);
+    color: var(--text);
+    font-size: 20px;
+}
+
+.file-title {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.file-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.file-name {
+    font-size: 13px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-clear {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.file-clear.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.file-clear:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+select option {
+    color: #111;
+}
+
+input::placeholder {
+    color: rgba(238, 240, 246, 0.45);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+input[type="file"]:focus,
+select:focus {
+    outline: none;
+    border-color: rgba(124, 92, 255, 0.7);
+    box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+input[type="text"]:invalid,
+input[type="email"]:invalid,
+input[type="password"]:invalid {
+    border-color: rgba(255, 107, 107, 0.6);
+}
+
+.error-message {
+    color: var(--danger);
+    font-size: 12px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+button {
+    padding: 11px 18px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.btn-cancel {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-cancel:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, var(--accent), #5a44ff);
+    color: white;
+    border-color: rgba(124, 92, 255, 0.6);
+}
+
+.btn-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(124, 92, 255, 0.35);
+}
+
+.success-message {
+    display: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    text-align: center;
+    background: rgba(124, 92, 255, 0.18);
+    border: 1px solid rgba(124, 92, 255, 0.45);
+    color: var(--text);
+    backdrop-filter: blur(8px);
+}
+
+.success-message.show {
+    display: block;
+}
+
+@media (max-width: 680px) {
+    .container {
+        padding: 26px 22px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+}

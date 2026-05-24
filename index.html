@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Registro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Formulario de Registro</h1>
+        
+        <div class="success-message" id="successMessage">
+            ¡Formulario enviado correctamente!
+        </div>
+
+        <form id="registroForm" name="registroForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombreCompleto" class="required">Nombre Completo</label>
+                    <input type="text" id="nombreCompleto" name="nombreCompleto" required>
+                    <div class="error-message" id="errorNombre">El nombre es requerido</div>
+                </div>
+                <div class="form-group">
+                    <label for="rut" class="required">Rut</label>
+                    <input type="text" id="rut" name="rut" placeholder="12345678-9" required>
+                    <div class="error-message" id="errorRut">Rut inválido (formato: 12345678-9)</div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento">
+                    <div class="error-message" id="errorFecha">Formato inválido (dd/MM/yyyy)</div>
+                </div>
+                <div class="form-group">
+                    <label for="genero">Género</label>
+                    <select id="genero" name="genero">
+                        <option value="">Seleccionar</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="femenino">Femenino</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="email" class="required">Email</label>
+                    <input type="email" id="email" name="email" placeholder="nombre_usuario@servidor.algo" required>
+                    <div class="error-message" id="errorEmail">Email inválido (nombre_usuario@servidor.algo)</div>
+                </div>
+            </div>
+
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="curriculum">Curriculum Vitae</label>
+                    <div class="file-upload">
+                        <input type="file" id="curriculum" name="curriculum" accept=".doc,.docx,.pdf" class="file-input">
+                        <label for="curriculum" class="file-drop">
+                            <span class="file-icon">↑</span>
+                            <span class="file-title">Subir archivo</span>
+                            <span class="file-subtitle">DOCX o PDF</span>
+                        </label>
+                        <div class="file-info" id="curriculumInfo">
+                            <span class="file-name" id="curriculumName">Ningún archivo seleccionado</span>
+                            <button type="button" class="file-clear" id="curriculumClear" aria-label="Quitar archivo">✕</button>
+                        </div>
+                    </div>
+                    <div class="error-message" id="errorCurriculum">Solo se aceptan archivos .docx y .pdf</div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contrasena" class="required">Contraseña</label>
+                    <input type="password" id="contrasena" name="contrasena" required>
+                    <div class="error-message" id="errorContrasena">
+                        Mín 8 caracteres, máx 12. Debe contener mayúscula, minúscula, número y carácter especial
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="repetirContrasena" class="required">Repetir Contraseña</label>
+                    <input type="password" id="repetirContrasena" name="repetirContrasena" required>
+                    <div class="error-message" id="errorRepetirContrasena">Las contraseñas no coinciden</div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-cancel" onclick="cancelarFormulario()">Cancelar</button>
+                <button type="button" class="btn-submit" onclick="enviarFormulario()">Enviar</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/validations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
